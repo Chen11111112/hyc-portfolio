@@ -1,0 +1,114 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getExperienceContent } from "@/lib/experience";
+import { getPart, PARTS, partHref } from "@/lib/parts";
+import styles from "./page.module.scss";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return PARTS.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata(props: PageProps<"/experience/[slug]">): Promise<Metadata> {
+  const { slug } = await props.params;
+  const part = getPart(slug);
+  if (!part) return {};
+  return {
+    title: part.label,
+    description: `陳泓毓（Hy.C）的${part.label}。`,
+    alternates: { canonical: partHref(part.slug) },
+  };
+}
+
+export default async function ExperiencePage(props: PageProps<"/experience/[slug]">) {
+  const { slug } = await props.params;
+  const part = getPart(slug);
+  if (!part) notFound();
+
+  const { groups, photos } = getExperienceContent(part.slug);
+  const index = PARTS.indexOf(part);
+  const prev = PARTS[(index + PARTS.length - 1) % PARTS.length];
+  const next = PARTS[(index + 1) % PARTS.length];
+
+  return (
+    <main className={styles.page}>
+      <div className={styles.inner}>
+        <nav className={styles.top}>
+          <Link href="/" className={styles.back}>
+            ← 回到動力核心
+          </Link>
+          <span className={styles.counter}>
+            {String(index + 1).padStart(2, "0")} / {String(PARTS.length).padStart(2, "0")}
+          </span>
+        </nav>
+
+        <header className={styles.header}>
+          <p className={styles.kicker}>
+            {part.en} <span>· {part.component}</span>
+          </p>
+          <h1 className={styles.title}>{part.label}</h1>
+        </header>
+
+        {photos.length > 0 && (
+          <div className={styles.photos} data-count={photos.length}>
+            {photos.map((n, i) => (
+              <Image
+                key={n}
+                src={`/${n}.png`}
+                alt={`${part.label}照片`}
+                width={1800}
+                height={1800}
+                sizes="(max-width: 760px) 50vw, 300px"
+                priority={i === 0}
+              />
+            ))}
+          </div>
+        )}
+
+        {groups.map((g, gi) => (
+          <section key={g.label ?? gi} className={styles.group}>
+            {g.label && <h2 className={styles.groupLabel}>{g.label}</h2>}
+            <ul className={styles.list}>
+              {g.entries.map((e, ei) => (
+                <li key={`${ei}-${e.text}`} className={styles.entry}>
+                  <div className={styles.entryMain}>
+                    {e.href ? (
+                      <a href={e.href} target="_blank" rel="noopener noreferrer" className={styles.entryLink}>
+                        {e.text} <span aria-hidden>↗</span>
+                      </a>
+                    ) : (
+                      <span>{e.text}</span>
+                    )}
+                    {e.detail && <p className={styles.detail}>{e.detail}</p>}
+                    {e.tags && e.tags.length > 0 && (
+                      <ul className={styles.tags}>
+                        {e.tags.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  {e.year && <span className={styles.year}>{e.year}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        <nav className={styles.pager} aria-label="其他分類">
+          <Link href={partHref(prev.slug)}>
+            <span>← 上一個</span>
+            {prev.label}
+          </Link>
+          <Link href={partHref(next.slug)} className={styles.pagerNext}>
+            <span>下一個 →</span>
+            {next.label}
+          </Link>
+        </nav>
+      </div>
+    </main>
+  );
+}
