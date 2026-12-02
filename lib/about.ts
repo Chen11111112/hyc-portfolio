@@ -119,15 +119,15 @@ const PROJECT_NAMES = [
 ];
 
 /** Projects with a public site: the name links there. */
+// 臺北榮民總醫院 projects are internal systems: no public link (see INTERNAL_ORGS).
 const PROJECT_LINKS: Record<string, string> = {
-  "智慧病歷生成式人工智慧輔助優化及擴充急診版資訊服務專案": "https://emergency.ntubimdbirc.tw/",
-  "細胞病理管理平臺": "https://cell.ntubimdbirc.tw/",
   // 益協實業有限公司
   "公司形象網站": "https://eshachem.com/",
   "智慧新聞 - 英文學習平臺": "https://intelligence-news.hychen.space/",
   "3D列印機使用申請系統": "https://birc-support.ntubimdbirc.tw/",
   "機房練習申請系統": "https://birc-support.ntubimdbirc.tw/",
   "商業智慧研究中心 - 官方網站": "https://www.ntubimdbirc.tw/",
+  "資管系 - 失誤招領系統": "https://lost-corner.ntubimdbirc.tw/",
   "智取櫃統計儀表板": "https://dashboard.hychen.space/",
   "使用 RAG 打造個人助理 – Scrum 助理": "https://scrum-assistant.hychen.space/",
   "複製任何風格的 Design Tokens": "https://styles-token.hychen.space/",

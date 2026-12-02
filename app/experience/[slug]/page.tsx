@@ -28,7 +28,7 @@ export default async function ExperiencePage(props: PageProps<"/experience/[slug
   const part = getPart(slug);
   if (!part) notFound();
 
-  const { groups, photos } = getExperienceContent(part.slug);
+  const { groups, photos, links } = getExperienceContent(part.slug);
   const index = PARTS.indexOf(part);
   const prev = PARTS[(index + PARTS.length - 1) % PARTS.length];
   const next = PARTS[(index + 1) % PARTS.length];
@@ -50,6 +50,18 @@ export default async function ExperiencePage(props: PageProps<"/experience/[slug
             {part.en} <span>· {part.component}</span>
           </p>
           <h1 className={styles.title}>{part.label}</h1>
+          {links && links.length > 0 && (
+            <div className={styles.links}>
+              {links.map((l) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={styles.linkBtn}>
+                  <span className={styles.linkLabel}>
+                    {l.label} <span aria-hidden>↗</span>
+                  </span>
+                  <span className={styles.linkCaption}>{l.caption}</span>
+                </a>
+              ))}
+            </div>
+          )}
         </header>
 
         {photos.length > 0 && (
@@ -82,6 +94,7 @@ export default async function ExperiencePage(props: PageProps<"/experience/[slug
                     ) : (
                       <span>{e.text}</span>
                     )}
+                    {e.note && <span className={styles.note}>{e.note}</span>}
                     {e.detail && <p className={styles.detail}>{e.detail}</p>}
                     {e.tags && e.tags.length > 0 && (
                       <ul className={styles.tags}>

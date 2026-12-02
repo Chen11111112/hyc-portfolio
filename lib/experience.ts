@@ -8,14 +8,20 @@ export type Entry = {
   text: string;
   year?: string;
   href?: string;
+  /** Short badge, e.g. why a project has no link. */
+  note?: string;
   detail?: string;
   tags?: string[];
 };
 
 export type EntryGroup = { label?: string; entries: Entry[] };
 
+export type ExternalLink = { label: string; caption: string; href: string };
+
 export type ExperienceContent = {
   groups: EntryGroup[];
+  /** Call-to-action buttons under the page title. */
+  links?: ExternalLink[];
   /** Square posters in public/ (1800 × 1800). */
   photos: number[];
 };
@@ -36,6 +42,16 @@ function entry(line: string): Entry {
   return { text, year: last[0] };
 }
 
+/** Organisations whose projects are internal systems and can't be linked publicly. */
+const INTERNAL_ORGS = new Set(["臺北榮民總醫院"]);
+
+const LINKS = {
+  github: { label: "GitHub", caption: "github.com/Chen11111112", href: "https://github.com/Chen11111112" },
+  gitlab: { label: "GitLab", caption: "gitlab.com/HyCyu", href: "https://gitlab.com/HyCyu" },
+  youtube: { label: "YouTube 頻道", caption: "@Hy.C", href: "https://www.youtube.com/@Hy.C" },
+  ebook: { label: "電子書 Reading Room", caption: "course.hychen.space", href: "https://course.hychen.space/" },
+} satisfies Record<string, ExternalLink>;
+
 const isMusic = (l: string) => /音樂|馬林巴|爵士|樂社|獨奏/.test(l);
 const isSki = (l: string) => /滑雪|雪板|ski/i.test(l);
 
@@ -52,6 +68,7 @@ function projectGroups(): EntryGroup[] {
     group.entries.push({
       text: row.name,
       href: row.href,
+      note: INTERNAL_ORGS.has(org) ? "內部系統，不對外公開" : undefined,
       detail: row.detail || undefined,
       tags: row.tech
         .split("、")
@@ -69,16 +86,17 @@ export function getExperienceContent(slug: PartSlug): ExperienceContent {
 
   switch (slug) {
     case "projects":
-      return { groups: projectGroups(), photos: [] };
+      return { groups: projectGroups(), photos: [], links: [LINKS.github, LINKS.gitlab] };
     case "competitions":
       return { groups: [{ entries: lines("競賽經歷").map(entry) }], photos: [11] };
     case "teaching":
       return {
         groups: [{ entries: [...lines("教學經歷"), ...lines("研習講師")].map(entry) }],
         photos: [2, 17, 21],
+        links: [LINKS.ebook],
       };
     case "music":
-      return { groups: [{ entries: interests.filter(isMusic).map(entry) }], photos: [13, 14] };
+      return { groups: [{ entries: interests.filter(isMusic).map(entry) }], photos: [13, 14], links: [LINKS.youtube] };
     case "volunteer":
       return { groups: [{ entries: lines("志工經歷").map(entry) }], photos: [12, 16] };
     case "hobby": {

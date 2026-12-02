@@ -76,6 +76,66 @@ $mono: var(--font-geist-mono), ui-monospace, monospace;
   letter-spacing: 0.06em;
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.linkBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 180px;
+  padding: 11px 16px 12px;
+  text-decoration: none;
+  border: 1px solid rgba($accent, 0.45);
+  border-top: 2px solid $accent;
+  background: rgba($accent, 0.06);
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    background: rgba($accent, 0.14);
+    border-color: $accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 3px;
+  }
+}
+
+.linkLabel {
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  span {
+    color: $accent;
+    font-size: 0.85em;
+  }
+}
+
+.linkCaption {
+  font-family: $mono;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+}
+
+.note {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  font-size: 0.68rem;
+  vertical-align: 2px;
+  color: var(--text-muted);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+}
+
 .photos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
