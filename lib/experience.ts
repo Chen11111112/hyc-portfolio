@@ -42,8 +42,9 @@ function entry(line: string): Entry {
   return { text, year: last[0] };
 }
 
-/** Organisations whose projects are internal systems and can't be linked publicly. */
+/** Internal systems that can't be linked publicly: every project of these organisations, plus single projects. */
 const INTERNAL_ORGS = new Set(["臺北榮民總醫院"]);
+const INTERNAL_PROJECTS = new Set(["商業智慧研究中心 - 後臺管理系統"]);
 
 const LINKS = {
   github: { label: "GitHub", caption: "github.com/Chen11111112", href: "https://github.com/Chen11111112" },
@@ -68,7 +69,7 @@ function projectGroups(): EntryGroup[] {
     group.entries.push({
       text: row.name,
       href: row.href,
-      note: INTERNAL_ORGS.has(org) ? "內部系統，不對外公開" : undefined,
+      note: INTERNAL_ORGS.has(org) || INTERNAL_PROJECTS.has(row.name) ? "內部系統，不對外公開" : undefined,
       detail: row.detail || undefined,
       tags: row.tech
         .split("、")
