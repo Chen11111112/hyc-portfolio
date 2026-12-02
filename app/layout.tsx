@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import localFont from "next/font/local";
-import BootScreen from "@/components/BootScreen/BootScreen";
-import PageEnter from "@/components/PageEnter/PageEnter";
-import layoutStyles from "./layout.module.scss";
 import {
   PERSON_NAME,
   SHARE_IMAGE,
@@ -17,7 +14,6 @@ import {
   SITE_URL,
 } from "@/lib/site";
 import "./globals.scss";
-import { WebVitals } from "@/components/WebVitals"
 
 const inter = Inter({
   variable: "--font-sans",
@@ -108,12 +104,7 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({
-  children,
-  modal,
-}: LayoutProps<"/"> & {
-  modal: React.ReactNode;
-}) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="zh-Hant"
@@ -124,14 +115,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <div className={layoutStyles.siteMain}>
-          <BootScreen />
-          <PageEnter>
-            <WebVitals/>
-            {children}
-            {modal}
-          </PageEnter>
-        </div>
+        {children}
       </body>
     </html>
   );
