@@ -35,34 +35,53 @@ $mono: var(--font-geist-mono), ui-monospace, monospace;
   }
 }
 
-.brand {
+.kicker {
   margin: 0;
-  font-family: var(--font-mark), sans-serif;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
-
-  span {
-    margin-left: 0.5em;
-    font-family: var(--font-sans), sans-serif;
-    font-weight: 400;
-    color: var(--text-muted);
-  }
-}
-
-.title {
-  margin: 0.35rem 0 0;
   font-family: $mono;
-  font-size: var(--font-size-caption);
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: $accent;
 }
 
+.brand {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-mark), sans-serif;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+
+  span {
+    margin-left: 0.35em;
+    font-family: var(--font-sans), sans-serif;
+    font-weight: 500;
+    font-size: 0.62em;
+    color: var(--text-muted);
+  }
+}
+
 .hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin: 0.9rem 0 0;
-  font-size: var(--font-size-body);
-  color: var(--text-subtle);
+  padding: 6px 12px 6px 10px;
+  font-size: 0.82rem;
+  color: rgba(244, 244, 245, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(20, 21, 25, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.hintDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $accent;
+  box-shadow: 0 0 8px $accent;
 }
 
 .hintTouch {
@@ -143,7 +162,8 @@ $mono: var(--font-geist-mono), ui-monospace, monospace;
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 0 16px max(16px, env(safe-area-inset-bottom));
+  padding: 40px 24px max(20px, env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgba(10, 11, 13, 0.92) 30%, rgba(10, 11, 13, 0));
   transition: opacity 0.4s ease, transform 0.4s ease;
 
   .stage[data-launching] & {
@@ -155,11 +175,11 @@ $mono: var(--font-geist-mono), ui-monospace, monospace;
   ul {
     display: flex;
     justify-content: center;
-    gap: 6px;
+    gap: 14px;
     margin: 0 auto;
     padding: 0;
     list-style: none;
-    max-width: 1100px;
+    max-width: 1040px;
   }
 
   li {
@@ -171,60 +191,73 @@ $mono: var(--font-geist-mono), ui-monospace, monospace;
 .navBtn {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   height: 100%;
-  padding: 10px 12px 11px;
+  padding: 10px 4px 4px;
   text-decoration: none;
-  border: 1px solid $line;
-  border-top: 2px solid $line;
-  background: rgba(14, 15, 18, 0.72);
-  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   transition:
     border-color 0.2s ease,
-    background 0.2s ease,
     color 0.2s ease;
 
+  &:hover,
   &[data-active] {
-    border-color: rgba($accent, 0.45);
     border-top-color: $accent;
-    background: rgba(28, 20, 15, 0.85);
   }
 
   &:focus-visible {
     outline: 2px solid $accent;
-    outline-offset: 2px;
+    outline-offset: 4px;
   }
 }
 
 .navIdx {
+  display: flex;
+  gap: 6px;
   font-family: $mono;
   font-size: 0.6rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   color: var(--text-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
   .navBtn[data-active] & {
     color: $accent;
   }
 }
 
+.navPart {
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
 .navLabel {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 500;
   white-space: nowrap;
+  color: rgba(244, 244, 245, 0.78);
+  transition: color 0.2s ease;
+
+  .navBtn:hover &,
+  .navBtn[data-active] & {
+    color: var(--text-primary);
+  }
 }
 
 @media (max-width: 760px) {
   .nav ul {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    gap: 4px 10px;
   }
 
-  .navBtn {
-    padding: 8px 9px 9px;
+  .navPart {
+    display: none;
   }
 
   .navLabel {
-    font-size: 0.78rem;
+    font-size: 0.85rem;
   }
 }
 

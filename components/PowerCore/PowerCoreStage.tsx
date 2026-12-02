@@ -85,7 +85,12 @@ export default function PowerCoreStage() {
 
   return (
     <main className={styles.stage} data-launching={launching ? "" : undefined}>
-      <div className={styles.canvasWrap} style={{ cursor: hovered ? "pointer" : undefined }}>
+      <div
+        className={styles.canvasWrap}
+        style={{ cursor: hovered ? "pointer" : undefined }}
+        // R3F doesn't re-run the hit test when the pointer leaves the canvas (e.g. onto the buttons).
+        onPointerLeave={() => setHovered(null)}
+      >
         <Scene
           active={active}
           launching={launching}
@@ -107,12 +112,13 @@ export default function PowerCoreStage() {
       </div>
 
       <header className={styles.header}>
-        <p className={styles.brand}>
+        <p className={styles.kicker}>Power Core · 7 Components</p>
+        <h1 className={styles.brand}>
           Hy.C <span>陳泓毓</span>
-        </p>
-        <h1 className={styles.title}>Power Core</h1>
+        </h1>
         <p className={styles.hint}>
-          <span className={styles.hintMouse}>移到零件上查看，點擊進入</span>
+          <span className={styles.hintDot} aria-hidden />
+          <span className={styles.hintMouse}>把游標移到零件上查看，點擊進入</span>
           <span className={styles.hintTouch}>點一下零件查看，再點一次進入</span>
         </p>
       </header>
@@ -135,7 +141,9 @@ export default function PowerCoreStage() {
                   launch(p.slug);
                 }}
               >
-                <span className={styles.navIdx}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={styles.navIdx}>
+                  {String(i + 1).padStart(2, "0")} <span className={styles.navPart}>{p.component}</span>
+                </span>
                 <span className={styles.navLabel}>{p.label}</span>
               </Link>
             </li>
