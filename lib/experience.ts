@@ -51,6 +51,7 @@ const LINKS = {
   gitlab: { label: "GitLab", caption: "gitlab.com/HyCyu", href: "https://gitlab.com/HyCyu" },
   youtube: { label: "YouTube 頻道", caption: "@Hy.C", href: "https://www.youtube.com/@Hy.C" },
   ebook: { label: "電子書 Reading Room", caption: "course.hychen.space", href: "https://course.hychen.space/" },
+  articles: { label: "技術文章", caption: "hyc.eshachem.com/program", href: "https://hyc.eshachem.com/program/" },
 } satisfies Record<string, ExternalLink>;
 
 const isMusic = (l: string) => /音樂|馬林巴|爵士|樂社|獨奏/.test(l);
@@ -94,7 +95,7 @@ export function getExperienceContent(slug: PartSlug): ExperienceContent {
       return {
         groups: [{ entries: [...lines("教學經歷"), ...lines("研習講師")].map(entry) }],
         photos: [2, 17, 21],
-        links: [LINKS.ebook],
+        links: [LINKS.ebook, LINKS.articles],
       };
     case "music":
       return { groups: [{ entries: interests.filter(isMusic).map(entry) }], photos: [13, 14], links: [LINKS.youtube] };
