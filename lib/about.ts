@@ -93,6 +93,7 @@ export type ProjectExperienceRow = {
   tech: string;
   /** Public site of the project, if any. */
   href?: string;
+  year?: string;
 };
 
 const ORG_NAMES = ["益協實業有限公司", "臺北榮民總醫院", "國立臺北商業大學", "個人作品集"];
@@ -116,6 +117,7 @@ const PROJECT_NAMES = [
   "複製任何風格的 Design Tokens",
   "GitLab助教系統",
   "商智中心黑客松形象官網",
+  "前端實習工程師課程",
 ];
 
 /** Projects with a public site: the name links there. */
@@ -132,6 +134,12 @@ const PROJECT_LINKS: Record<string, string> = {
   "使用 RAG 打造個人助理 – Scrum 助理": "https://scrum-assistant.hychen.space/",
   "複製任何風格的 Design Tokens": "https://styles-token.hychen.space/",
   "商智中心黑客松形象官網": "https://birc-hackathon.hychen.space/",
+  "前端實習工程師課程": "https://components.hychen.space/",
+};
+
+/** Year shown next to a project, where known. */
+const PROJECT_YEARS: Record<string, string> = {
+  "前端實習工程師課程": "2026",
 };
 
 function splitDetailAndTech(rest: string): { detail: string; tech: string } {
@@ -168,7 +176,7 @@ export function parseProjectExperience(raw: string): ProjectExperienceRow[] {
     const { detail, tech } = splitDetailAndTech(
       body.slice(at + name.length, end).trim(),
     );
-    rows.push({ org, name, detail, tech, href: PROJECT_LINKS[name] });
+    rows.push({ org, name, detail, tech, href: PROJECT_LINKS[name], year: PROJECT_YEARS[name] });
     cursor = end;
   }
 

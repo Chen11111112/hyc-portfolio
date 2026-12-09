@@ -29,8 +29,18 @@ export type ExperienceContent = {
 /** A standalone four-digit year; ROC years like the 115 in「115資訊月」don't match. */
 const YEAR = /(?<!\d)(?:19|20)\d{2}(?!\d)/g;
 
+/** Entries in about.md (teaching, etc.) that link somewhere, keyed by their text. */
+const ENTRY_LINKS: Record<string, string> = {
+  "前端實習工程師課程": "https://components.hychen.space/",
+};
+
 /** "活動 | 2025", or a year written inline ("爵士樂社 創社社長 2026"). */
 function entry(line: string): Entry {
+  const parsed = parseEntry(line);
+  return ENTRY_LINKS[parsed.text] ? { ...parsed, href: ENTRY_LINKS[parsed.text] } : parsed;
+}
+
+function parseEntry(line: string): Entry {
   const [head, tail] = line.split(/\s*\|\s*/);
   if (tail?.trim()) return { text: head.trim(), year: tail.trim() };
   const years = [...head.matchAll(YEAR)];
@@ -70,6 +80,7 @@ function projectGroups(): EntryGroup[] {
     group.entries.push({
       text: row.name,
       href: row.href,
+      year: row.year,
       note: INTERNAL_ORGS.has(org) || INTERNAL_PROJECTS.has(row.name) ? "內部系統，不對外公開" : undefined,
       detail: row.detail || undefined,
       tags: row.tech
