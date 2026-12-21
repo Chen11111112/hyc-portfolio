@@ -31,8 +31,8 @@ export type Photo = { src: string; width: number; height: number; alt: string };
 /** 2027 寒假研習營 poster (A4 portrait). */
 const ML_POSTER: Photo = {
   src: "/teaching-ml-2027.jpg",
-  width: 1200,
-  height: 1697,
+  width: 1400,
+  height: 1400,
   alt: "機器學習 × 資管專題 研習海報",
 };
 
