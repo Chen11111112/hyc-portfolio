@@ -66,17 +66,22 @@ export default async function ExperiencePage(props: PageProps<"/experience/[slug
 
         {photos.length > 0 && (
           <div className={styles.photos} data-count={photos.length}>
-            {photos.map((n, i) => (
-              <Image
-                key={n}
-                src={`/${n}.png`}
-                alt={`${part.label}照片`}
-                width={1800}
-                height={1800}
-                sizes="(max-width: 760px) 50vw, 300px"
-                priority={i === 0}
-              />
-            ))}
+            {photos.map((p, i) => {
+              const photo =
+                typeof p === "number" ? { src: `/${p}.png`, width: 1800, height: 1800, alt: `${part.label}照片` } : p;
+              return (
+                <Image
+                  key={photo.src}
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  data-portrait={photo.height > photo.width || undefined}
+                  sizes="(max-width: 760px) 50vw, 300px"
+                  priority={i === 0}
+                />
+              );
+            })}
           </div>
         )}
 

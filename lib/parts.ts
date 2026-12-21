@@ -3,8 +3,8 @@
 
 export const PART_SLUGS = [
   "projects",
-  "competitions",
   "teaching",
+  "competitions",
   "music",
   "volunteer",
   "hobby",
@@ -31,8 +31,8 @@ export type PartDef = {
 
 export const PARTS: PartDef[] = [
   { slug: "projects", node: "part_projects", label: "專案經歷", en: "Projects", component: "Turbine Core", lift: [0, 0.15, 1] },
-  { slug: "competitions", node: "part_competitions", label: "競賽經歷", en: "Competitions", component: "V-Twin Engine", lift: [1, 0.25, 0.45] },
   { slug: "teaching", node: "part_teaching", label: "教學經歷", en: "Teaching", component: "Planetary Gear", lift: [-1, 0.25, 0.45] },
+  { slug: "competitions", node: "part_competitions", label: "競賽經歷", en: "Competitions", component: "V-Twin Engine", lift: [1, 0.25, 0.45] },
   { slug: "music", node: "part_music", label: "音樂經歷", en: "Music", component: "Camshaft", lift: [0, 0.45, 1] },
   { slug: "volunteer", node: "part_volunteer", label: "志工經歷", en: "Volunteer", component: "Struts", lift: [0, 0.55, 1] },
   { slug: "hobby", node: "part_hobby", label: "興趣經歷", en: "Interests", component: "Drive Shaft", lift: [0.35, 0.5, 1] },

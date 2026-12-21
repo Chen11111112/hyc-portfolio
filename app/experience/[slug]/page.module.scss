@@ -140,6 +140,7 @@ $mono: var(--font-geist-mono), ui-monospace, monospace;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+  align-items: start;
   margin-bottom: 36px;
 
   &[data-count="1"] {
@@ -148,6 +149,9 @@ $mono: var(--font-geist-mono), ui-monospace, monospace;
   &[data-count="2"] {
     grid-template-columns: repeat(2, minmax(0, 300px));
   }
+  &[data-count="4"] {
+    grid-template-columns: repeat(4, 1fr);
+  }
 
   img {
     width: 100%;
@@ -155,6 +159,17 @@ $mono: var(--font-geist-mono), ui-monospace, monospace;
     aspect-ratio: 1;
     object-fit: cover;
     border: 1px solid $line;
+
+    // Posters keep their own shape instead of being cropped to a square.
+    &[data-portrait] {
+      aspect-ratio: auto;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .photos[data-count="4"] {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

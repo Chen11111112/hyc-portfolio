@@ -22,8 +22,18 @@ export type ExperienceContent = {
   groups: EntryGroup[];
   /** Call-to-action buttons under the page title. */
   links?: ExternalLink[];
-  /** Square posters in public/ (1800 × 1800). */
-  photos: number[];
+  /** A number is one of the square posters in public/ (/{n}.png, 1800 × 1800). */
+  photos: (number | Photo)[];
+};
+
+export type Photo = { src: string; width: number; height: number; alt: string };
+
+/** 2027 寒假研習營 poster (A4 portrait). */
+const ML_POSTER: Photo = {
+  src: "/teaching-ml-2027.jpg",
+  width: 1200,
+  height: 1697,
+  alt: "機器學習 × 資管專題 研習海報",
 };
 
 /** A standalone four-digit year; ROC years like the 115 in「115資訊月」don't match. */
@@ -34,6 +44,7 @@ const YEAR = /(?<!\d)(?:19|20)\d{2}(?!\d)/g;
  * "text | year" when the same title appears in more than one year.
  */
 const ENTRY_LINKS: Record<string, string> = {
+  "機器學習 × 資管專題 研習": "https://imd.ntub.edu.tw/p/406-1043-121584,r1.php?Lang=zh-tw",
   "前端實習工程師課程": "https://nextjs.hychen.space/",
   "打造個人 Agent 協作 Next.js 全端專案 研習": "https://imd.ntub.edu.tw/p/406-1043-118237,r5.php?Lang=zh-tw",
   "專題實作研習營": "https://imd.ntub.edu.tw/p/404-1043-115141.php?Lang=zh-tw",
@@ -113,7 +124,7 @@ export function getExperienceContent(slug: PartSlug): ExperienceContent {
     case "teaching":
       return {
         groups: [{ entries: [...lines("教學經歷"), ...lines("研習講師")].map(entry) }],
-        photos: [2, 17, 21],
+        photos: [ML_POSTER, 2, 17, 21],
         links: [LINKS.ebook, LINKS.articles],
       };
     case "music":
