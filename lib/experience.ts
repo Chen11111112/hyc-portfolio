@@ -29,15 +29,23 @@ export type ExperienceContent = {
 /** A standalone four-digit year; ROC years like the 115 in「115資訊月」don't match. */
 const YEAR = /(?<!\d)(?:19|20)\d{2}(?!\d)/g;
 
-/** Entries in about.md (teaching, etc.) that link somewhere, keyed by their text. */
+/**
+ * Entries in about.md (teaching, etc.) that link somewhere, keyed by their text — or by
+ * "text | year" when the same title appears in more than one year.
+ */
 const ENTRY_LINKS: Record<string, string> = {
-  "前端實習工程師課程": "https://components.hychen.space/",
+  "前端實習工程師課程": "https://nextjs.hychen.space/",
+  "打造個人 Agent 協作 Next.js 全端專案 研習": "https://imd.ntub.edu.tw/p/406-1043-118237,r5.php?Lang=zh-tw",
+  "專題實作研習營": "https://imd.ntub.edu.tw/p/404-1043-115141.php?Lang=zh-tw",
+  "React 前端框架基礎 課程 | 2026": "https://gitlab.com/115-react-basic-course",
 };
 
 /** "活動 | 2025", or a year written inline ("爵士樂社 創社社長 2026"). */
 function entry(line: string): Entry {
-  const parsed = parseEntry(line);
-  return ENTRY_LINKS[parsed.text] ? { ...parsed, href: ENTRY_LINKS[parsed.text] } : parsed;
+  // about.md is pasted from elsewhere and has non-breaking spaces; normalise them so lookups match.
+  const parsed = parseEntry(line.replace(/\u00a0/g, " "));
+  const href = ENTRY_LINKS[`${parsed.text} | ${parsed.year}`] ?? ENTRY_LINKS[parsed.text];
+  return href ? { ...parsed, href } : parsed;
 }
 
 function parseEntry(line: string): Entry {
