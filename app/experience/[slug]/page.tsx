@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getExperienceContent } from "@/lib/experience";
+import { getExperienceContent, type Entry } from "@/lib/experience";
 import { getPart, PARTS, partHref } from "@/lib/parts";
 import styles from "./page.module.scss";
 
@@ -23,12 +23,42 @@ export async function generateMetadata(props: PageProps<"/experience/[slug]">): 
   };
 }
 
+function EntryList({ entries }: { entries: Entry[] }) {
+  return (
+    <ul className={styles.list}>
+      {entries.map((e, ei) => (
+        <li key={`${ei}-${e.text}`} className={styles.entry}>
+          <div className={styles.entryMain}>
+            {e.href ? (
+              <a href={e.href} target="_blank" rel="noopener noreferrer" className={styles.entryLink}>
+                {e.text} <span aria-hidden>↗</span>
+              </a>
+            ) : (
+              <span>{e.text}</span>
+            )}
+            {e.note && <span className={styles.note}>{e.note}</span>}
+            {e.detail && <p className={styles.detail}>{e.detail}</p>}
+            {e.tags && e.tags.length > 0 && (
+              <ul className={styles.tags}>
+                {e.tags.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {e.year && <span className={styles.year}>{e.year}</span>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default async function ExperiencePage(props: PageProps<"/experience/[slug]">) {
   const { slug } = await props.params;
   const part = getPart(slug);
   if (!part) notFound();
 
-  const { groups, photos, links } = getExperienceContent(part.slug);
+  const { groups, accordion, photos, links } = getExperienceContent(part.slug);
   const index = PARTS.indexOf(part);
   const prev = PARTS[(index + PARTS.length - 1) % PARTS.length];
   const next = PARTS[(index + 1) % PARTS.length];
@@ -85,36 +115,30 @@ export default async function ExperiencePage(props: PageProps<"/experience/[slug
           </div>
         )}
 
-        {groups.map((g, gi) => (
-          <section key={g.label ?? gi} className={styles.group}>
-            {g.label && <h2 className={styles.groupLabel}>{g.label}</h2>}
-            <ul className={styles.list}>
-              {g.entries.map((e, ei) => (
-                <li key={`${ei}-${e.text}`} className={styles.entry}>
-                  <div className={styles.entryMain}>
-                    {e.href ? (
-                      <a href={e.href} target="_blank" rel="noopener noreferrer" className={styles.entryLink}>
-                        {e.text} <span aria-hidden>↗</span>
-                      </a>
-                    ) : (
-                      <span>{e.text}</span>
-                    )}
-                    {e.note && <span className={styles.note}>{e.note}</span>}
-                    {e.detail && <p className={styles.detail}>{e.detail}</p>}
-                    {e.tags && e.tags.length > 0 && (
-                      <ul className={styles.tags}>
-                        {e.tags.map((t) => (
-                          <li key={t}>{t}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                  {e.year && <span className={styles.year}>{e.year}</span>}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        {accordion ? (
+          // Native <details>: the shared name keeps one group open at a time, without client JS.
+          <div className={styles.folds}>
+            {groups.map((g, gi) => (
+              <details key={g.label ?? gi} name={part.slug} open={gi === 0} className={styles.fold}>
+                <summary className={styles.foldHead}>
+                  <h2 className={styles.foldLabel}>{g.label}</h2>
+                  <span className={styles.foldCount}>{g.entries.length}</span>
+                  <span className={styles.foldChevron} aria-hidden />
+                </summary>
+                <div className={styles.foldBody}>
+                  <EntryList entries={g.entries} />
+                </div>
+              </details>
+            ))}
+          </div>
+        ) : (
+          groups.map((g, gi) => (
+            <section key={g.label ?? gi} className={styles.group}>
+              {g.label && <h2 className={styles.groupLabel}>{g.label}</h2>}
+              <EntryList entries={g.entries} />
+            </section>
+          ))
+        )}
 
         <nav className={styles.pager} aria-label="其他分類">
           <Link href={partHref(prev.slug)}>

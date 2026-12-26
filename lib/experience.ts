@@ -20,6 +20,8 @@ export type ExternalLink = { label: string; caption: string; href: string };
 
 export type ExperienceContent = {
   groups: EntryGroup[];
+  /** Show the groups as an accordion (one open at a time) instead of a flat list. */
+  accordion?: boolean;
   /** Call-to-action buttons under the page title. */
   links?: ExternalLink[];
   /** A number is one of the square posters in public/ (/{n}.png, 1800 × 1800). */
@@ -86,6 +88,9 @@ const LINKS = {
 const isMusic = (l: string) => /音樂|馬林巴|爵士|樂社|獨奏/.test(l);
 const isSki = (l: string) => /滑雪|雪板|ski/i.test(l);
 
+/** Top-to-bottom order of the project accordion; an organisation not listed here goes last. */
+const ORG_ORDER = ["臺北榮民總醫院", "HyC Studio", "個人作品集", "國立臺北商業大學"];
+
 function projectGroups(): EntryGroup[] {
   const groups: EntryGroup[] = [];
   let org = "";
@@ -108,7 +113,11 @@ function projectGroups(): EntryGroup[] {
         .filter(Boolean),
     });
   }
-  return groups;
+  const rank = (g: EntryGroup) => {
+    const i = ORG_ORDER.indexOf(g.label ?? "");
+    return i === -1 ? ORG_ORDER.length : i;
+  };
+  return groups.sort((a, b) => rank(a) - rank(b));
 }
 
 export function getExperienceContent(slug: PartSlug): ExperienceContent {
@@ -118,7 +127,7 @@ export function getExperienceContent(slug: PartSlug): ExperienceContent {
 
   switch (slug) {
     case "projects":
-      return { groups: projectGroups(), photos: [], links: [LINKS.github, LINKS.gitlab] };
+      return { groups: projectGroups(), accordion: true, photos: [], links: [LINKS.github, LINKS.gitlab] };
     case "competitions":
       return { groups: [{ entries: lines("競賽經歷").map(entry) }], photos: [11] };
     case "teaching":

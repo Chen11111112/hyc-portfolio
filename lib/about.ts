@@ -96,12 +96,12 @@ export type ProjectExperienceRow = {
   year?: string;
 };
 
-const ORG_NAMES = ["益協實業有限公司", "臺北榮民總醫院", "國立臺北商業大學", "個人作品集"];
+const ORG_NAMES = ["HyC Studio", "臺北榮民總醫院", "國立臺北商業大學", "個人作品集"];
 
 const PROJECT_NAMES = [
   "智慧病歷生成式人工智慧輔助優化及擴充急診版資訊服務專案",
   "細胞病理管理平臺",
-  // 益協實業有限公司
+  // HyC Studio
   "公司形象網站",
   "智慧新聞 - 英文學習平臺",
   "3D列印機使用申請系統",
@@ -123,7 +123,7 @@ const PROJECT_NAMES = [
 /** Projects with a public site: the name links there. */
 // 臺北榮民總醫院 projects are internal systems: no public link (see INTERNAL_ORGS).
 const PROJECT_LINKS: Record<string, string> = {
-  // 益協實業有限公司
+  // HyC Studio
   "公司形象網站": "https://eshachem.com/",
   "智慧新聞 - 英文學習平臺": "https://intelligence-news.hychen.space/",
   "3D列印機使用申請系統": "https://birc-support.ntubimdbirc.tw/",
