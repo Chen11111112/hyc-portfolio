@@ -85,6 +85,28 @@ const LINKS = {
   articles: { label: "技術文章", caption: "hyc.eshachem.com/program", href: "https://hyc.eshachem.com/program/" },
 } satisfies Record<string, ExternalLink>;
 
+/** Public profiles and sites that are the same person (schema.org sameAs, llms.txt). */
+export const PROFILE_URLS = [
+  LINKS.github.href,
+  LINKS.gitlab.href,
+  LINKS.youtube.href,
+  "https://hyc.eshachem.com/",
+  LINKS.ebook.href,
+];
+
+/** Alt text of the numbered posters in public/. */
+export const POSTER_ALT: Record<number, string> = {
+  2: "「打造個人 Agent 協作 Next.js 全端專案」研習海報",
+  11: "程式競賽現場實作",
+  12: "i-Taiwan 華碩數位志工計畫分享",
+  13: "馬林巴獨奏競賽演出",
+  14: "北商爵士樂社創社社長演奏爵士鼓",
+  15: "CSIA 一級雙板滑雪教練證照，雪場合照",
+  16: "KiWi BiRD「e起來FuN聊」志工活動",
+  17: "「專題實作研習營」課表海報與上課情形",
+  21: "「React 基礎，使用 Next.js」課程海報",
+};
+
 const isMusic = (l: string) => /音樂|馬林巴|爵士|樂社|獨奏/.test(l);
 const isSki = (l: string) => /滑雪|雪板|ski/i.test(l);
 

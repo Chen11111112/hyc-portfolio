@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PARTS, partHref, type PartSlug } from "@/lib/parts";
+import { SITE_DESCRIPTION } from "@/lib/site";
 import Loader from "./Loader";
 import styles from "./PowerCore.module.scss";
 
@@ -116,6 +117,7 @@ export default function PowerCoreStage() {
         <h1 className={styles.brand}>
           Hy.C <span>陳泓毓</span>
         </h1>
+        <p className={styles.intro}>{SITE_DESCRIPTION}</p>
         <p className={styles.hint}>
           <span className={styles.hintDot} aria-hidden />
           <span className={styles.hintMouse}>把游標移到零件上查看，點擊進入</span>

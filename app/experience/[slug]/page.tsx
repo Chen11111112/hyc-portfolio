@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getExperienceContent, type Entry } from "@/lib/experience";
+import { getExperienceContent, POSTER_ALT, type Entry } from "@/lib/experience";
 import { getPart, PARTS, partHref } from "@/lib/parts";
+import { JsonLd, partDescription, partJsonLd } from "@/lib/seo";
+import { OPEN_GRAPH, SHARE_IMAGE } from "@/lib/site";
 import styles from "./page.module.scss";
 
 export const dynamicParams = false;
@@ -16,10 +18,15 @@ export async function generateMetadata(props: PageProps<"/experience/[slug]">): 
   const { slug } = await props.params;
   const part = getPart(slug);
   if (!part) return {};
+  const url = partHref(part.slug);
+  const description = partDescription(part);
+  const title = `${part.label} | Hy.C 陳泓毓`;
   return {
     title: part.label,
-    description: `陳泓毓（Hy.C）的${part.label}。`,
-    alternates: { canonical: partHref(part.slug) },
+    description,
+    alternates: { canonical: url },
+    openGraph: { ...OPEN_GRAPH, url, title, description },
+    twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE] },
   };
 }
 
@@ -65,6 +72,7 @@ export default async function ExperiencePage(props: PageProps<"/experience/[slug
 
   return (
     <main className={styles.page}>
+      <JsonLd data={partJsonLd(part)} />
       <div className={styles.inner}>
         <nav className={styles.top}>
           <Link href="/" className={styles.back}>
@@ -98,7 +106,7 @@ export default async function ExperiencePage(props: PageProps<"/experience/[slug
           <div className={styles.photos} data-count={photos.length}>
             {photos.map((p, i) => {
               const photo =
-                typeof p === "number" ? { src: `/${p}.png`, width: 1800, height: 1800, alt: `${part.label}照片` } : p;
+                typeof p === "number" ? { src: `/${p}.png`, width: 1800, height: 1800, alt: POSTER_ALT[p] ?? `${part.label}照片` } : p;
               return (
                 <Image
                   key={photo.src}
